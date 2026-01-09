@@ -1,5 +1,15 @@
 ## master
 
+  * Merged improvements from Linax2015 fork (PR#3):
+    - Fixed floor heating module MFH06 response commands (0x1C5F, 0x1C5D)
+      * Added missing `current` temperature field
+      * Corrected buffer structure and field offsets
+    - Added panel control commands:
+      * Panel brightness read (0xE010, 0xE011)
+      * Panel other control (0xE0E0-0xE0E3)
+      * Panel buttons page control (0xE12C-0xE12F)
+      * Panel eco mode (0xE138-0xE13B)
+    - Fixed response parsing for panel commands (0xE013, 0xE14F)
   * Allow to reuse same UDP address
   * Socket events on `Bus` instance
   * Enable UDP broadcast

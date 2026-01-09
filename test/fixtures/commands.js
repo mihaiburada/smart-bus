@@ -434,11 +434,11 @@ module.exports = {
 
   // 11.2.2 Response Read Floor Heating Status
   '0x1C5F': {
-    data: new Buffer('012100021818161400011E010A', 'hex'),
+    data: new Buffer('01210002181816140000011E010A', 'hex'),
     object: {
       channel: 1,
       work: { type: 2, status: true },
-      temperature: { type: 0, normal: 24, day: 24, night: 22, away: 20 },
+      temperature: { type: 0, normal: 24, day: 24, night: 22, away: 20, current: 0 },
       mode: 2,
       timer: 0,
       valve: true,
@@ -462,14 +462,16 @@ module.exports = {
 
   // 11.2.4 Response Control Floor Heating Status
   '0x1C5D': {
-    data: new Buffer('0121000218181614010A', 'hex'),
+    data: new Buffer('01210002181816140000011E010A', 'hex'),
     object: {
       channel: 1,
       work: { type: 2, status: true },
-      temperature: { type: 0, normal: 24, day: 24, night: 22, away: 20 },
+      temperature: { type: 0, normal: 24, day: 24, night: 22, away: 20, current: 0 },
       mode: 2,
+      timer: 0,
       valve: true,
-      watering: { time: 10 }
+      PWD: 30,
+      watering: { type: 0, status: true, time: 10 }
     }
   },
 
@@ -556,13 +558,14 @@ module.exports = {
 
   // 12.4.2 Response Read Sensors Status
   '0x1605': {
-    data: new Buffer('F82C01080000010100', 'hex'),
+    data: new Buffer('F82C0108000001010100', 'hex'),
     object: {
       success: true,
       temperature: 24,
       brightness: 264,
+      humidity: 0,
       air: 0,
-      gas: 0,
+      gas: 1,
       movement: true,
       dryContacts: [
         { number: 1, status: true },
