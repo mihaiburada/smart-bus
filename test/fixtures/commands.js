@@ -645,5 +645,215 @@ module.exports = {
       data: new Buffer('010000B441', 'hex'),
       object: { channel: 1, temperature: 22.5 }
     }
-  ]
+  ],
+
+  /* 14. Security System */
+
+  // 14.1.1 Security Zone Status
+  '0x1520': {
+    data: new Buffer('010305', 'hex'),
+    object: {
+      zone: 1,
+      status: 3,
+      armingStatus: 5
+    }
+  },
+
+  // 14.1.3 Security Arm Control
+  '0x1521': {
+    data: new Buffer('010131323334', 'hex'),
+    object: {
+      area: 1,
+      mode: 1,
+      code: '1234'
+    }
+  },
+
+  // 14.1.4 Security Arm Response
+  '0x1522': {
+    data: new Buffer('F80101', 'hex'),
+    object: {
+      success: true,
+      area: 1,
+      mode: 1
+    }
+  },
+
+  // 14.1.5 Security Zone Bypass
+  '0x1523': {
+    data: new Buffer('0501', 'hex'),
+    object: {
+      zone: 5,
+      bypass: true
+    }
+  },
+
+  // 14.1.6 Security Zone Bypass Response
+  '0x1524': {
+    data: new Buffer('F80501', 'hex'),
+    object: {
+      success: true,
+      zone: 5,
+      bypass: true
+    }
+  },
+
+  /* 15. Audio/Music Control */
+
+  // 15.1.1 Music Control
+  '0x0218': {
+    data: new Buffer('01010032', 'hex'),
+    object: {
+      channel: 1,
+      action: 1,
+      volume: 0,
+      source: 50
+    }
+  },
+
+  // 15.1.2 Response Music Control
+  '0x0219': {
+    data: new Buffer('F801014B03', 'hex'),
+    object: {
+      success: true,
+      channel: 1,
+      status: 1,
+      volume: 75,
+      source: 3
+    }
+  },
+
+  // 15.1.3 Read Music Control Status
+  '0x021A': {
+    data: new Buffer('01', 'hex'),
+    object: {
+      channel: 1
+    }
+  },
+
+  // 15.1.4 Response Read Music Control Status
+  '0x021B': [
+    {
+      data: new Buffer('01013203000054657374205472616368', 'hex'),
+      object: {
+        channel: 1,
+        status: 1,
+        volume: 50,
+        source: 3,
+        repeat: 0,
+        shuffle: false,
+        trackInfo: 'Test Trach'
+      }
+    },
+    {
+      data: new Buffer('010132030001', 'hex'),
+      object: {
+        channel: 1,
+        status: 1,
+        volume: 50,
+        source: 3,
+        repeat: 0,
+        shuffle: true
+      }
+    }
+  ],
+
+  // 15.1.5 Music Zone Broadcast
+  '0x021C': [
+    {
+      data: new Buffer('01016401', 'hex'),
+      object: {
+        channel: 1,
+        status: 1,
+        volume: 100,
+        source: 1
+      }
+    },
+    {
+      data: new Buffer('02003204', 'hex'),
+      object: {
+        channel: 2,
+        status: 0,
+        volume: 50,
+        source: 4
+      }
+    }
+  ],
+
+  /* 19. Energy Monitoring */
+
+  // 19.1.2 Energy Meter Reading
+  '0x1640': {
+    data: new Buffer('0100000640000004B000DC0FA064', 'hex'),
+    object: {
+      channel: 1,
+      power: 1600,
+      energy: 1200,
+      voltage: 220,
+      current: 4000,
+      powerFactor: 100
+    }
+  },
+
+  // 19.1.3 Read Energy Meter
+  '0x1641': {
+    data: new Buffer('01', 'hex'),
+    object: {
+      channel: 1
+    }
+  },
+
+  // 19.1.4 Reset Energy Counter
+  '0x1642': {
+    data: new Buffer('01', 'hex'),
+    object: {
+      channel: 1
+    }
+  },
+
+  // 19.1.5 Reset Energy Counter Response
+  '0x1643': {
+    data: new Buffer('F801', 'hex'),
+    object: {
+      success: true,
+      channel: 1
+    }
+  },
+
+  /* Panel Page Navigation */
+
+  // Panel Read Current Page
+  '0xE003': {
+    data: new Buffer('', 'hex'),
+    object: {}
+  },
+
+  // Panel Page Response
+  '0xE004': {
+    data: new Buffer('010208', 'hex'),
+    object: {
+      pageType: 1,
+      pageNumber: 2,
+      totalPages: 8
+    }
+  },
+
+  // Panel Navigate to Page
+  '0xE005': {
+    data: new Buffer('0103', 'hex'),
+    object: {
+      pageType: 1,
+      pageNumber: 3
+    }
+  },
+
+  // Panel Page Navigation Response
+  '0xE006': {
+    data: new Buffer('F80103', 'hex'),
+    object: {
+      success: true,
+      pageType: 1,
+      pageNumber: 3
+    }
+  }
 };

@@ -2,6 +2,8 @@
 
 Node.js implementation of HDL SmartBus protocol http://hdlautomation.com.
 
+**[📚 Complete Documentation](docs/README.md)** | **[Commands Reference](docs/COMMANDS.md)** | **[Devices Reference](docs/DEVICES.md)**
+
 ### Why Fork?
 
 When someone creates something great, why re-invent the wheel?  The original creator ([caligo-mentis](https://github.com/caligo-mentis)) has done a great job of this library - but I needed some additional functionality which we couldn't agree on how it was implemented.  The vast majority of [caligo-mentis/smart-bus](https://github.com/caligo-mentis/smart-bus) repo is untouched apart from:
