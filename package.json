@@ -8,13 +8,11 @@
     "url": "git+https://github.com/mihaiburada/smart-bus.git"
   },
   "author": "@bennuttall",
-
   "main": "index.js",
   "scripts": {
     "test": "mocha",
     "coverage": "istanbul cover _mocha"
   },
-
   "dependencies": {
     "crc": "~3.4",
     "debug": "~2.6"
