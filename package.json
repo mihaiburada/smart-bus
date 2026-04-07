@@ -1,11 +1,11 @@
 {
-  "name": "@lexsus/smart-bus",
-  "version": "0.5.5",
+  "name": "@mihaiburada/smart-bus",
+  "version": "1.0.0-merged",
   "license": "MIT",
-  "description": "Node.js implementation of HDL SmartBus protocol [Fork of smart-bus]",
+  "description": "Node.js implementation of HDL SmartBus protocol [Fork of smart-bus] merged these changes: https://github.com/mrgadget/smart-bus +PR3 , https://github.com/Lexsus2020/smart-bus and gi",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Lexsus2020/smart-bus.git"
+    "url": "git+https://github.com/mihaiburada/smart-bus.git"
   },
   "author": "@bennuttall",
   "main": "index.js",
